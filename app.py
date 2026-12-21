@@ -47,6 +47,7 @@ def load_data():
         st.stop()
 
     df = pd.read_csv(DATA_PATH)
+    df = df.rename(columns={"observation_hour": "hour"})
     df["hour"] = pd.to_datetime(df["hour"], utc=True)
     df["failure_next_24h"] = df["failure_next_24h"].astype(int)
 
